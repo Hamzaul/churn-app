@@ -1,156 +1,414 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Churn Predictor</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Predictor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
 </head>
+
 <body>
-  <main class="page">
-    <header class="hero">
-      <span class="eyebrow">TELECOM ANALYTICS</span>
-      <h1>Customer Churn Predictor</h1>
-      <p>Enter customer details to estimate the likelihood of churn.</p>
+<main class="dashboard">
+
+    <!-- HEADER -->
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-icon">✧</div>
+
+            <div>
+                <div class="brand-title">
+                    <h1>Customer Churn Predictor</h1>
+                    <span class="engine-tag">PREDICTIVE ANALYTICS ENGINE</span>
+                </div>
+
+                <p>Adjust customer parameters below to run real-time retention risk simulations.</p>
+            </div>
+        </div>
+
+        <div class="top-meta">
+            <span>MODEL</span>
+            <strong>Machine Learning</strong>
+            <i></i>
+            <span>THRESHOLD</span>
+            <strong>44%</strong>
+        </div>
     </header>
 
+    <!-- ERROR -->
     {% if error %}
-      <div class="alert error" role="alert">{{ error }}</div>
-    {% endif %}
-
-    {% if result is not none %}
-      <section class="result-card" aria-live="polite">
-        {% if result.prediction == 1 %}
-          <span class="result-tag risk">CHURN RISK</span>
-          <h2>This customer is likely to churn.</h2>
-        {% else %}
-          <span class="result-tag safe">LOWER CHURN RISK</span>
-          <h2>This customer is unlikely to churn.</h2>
-        {% endif %}
-        <div class="probability">{{ result.probability }}%</div>
-        <p>Predicted churn probability</p>
-        <div class="meter"><span style="width: {{ result.probability }}%"></span></div>
-        <small>Classification threshold: {{ (result.threshold * 100)|round(0) }}%</small>
-      </section>
+    <div class="alert error" role="alert">
+        <strong>Prediction Error</strong>
+        <span>{{ error }}</span>
+    </div>
     {% endif %}
 
     <form method="POST" action="/" id="churn-form">
-      <section class="form-section">
-        <h2>Customer information</h2>
-        <div class="form-grid">
-          <label>Gender
-            <select name="gender" required>
-              <option value="Female">Female</option>
-              <option value="Male">Male</option>
-            </select>
-          </label>
-          <label>Senior citizen
-            <select name="SeniorCitizen" required>
-              <option value="No">No</option><option value="Yes">Yes</option>
-            </select>
-          </label>
-          <label>Partner
-            <select name="Partner" required>
-              <option value="No">No</option><option value="Yes">Yes</option>
-            </select>
-          </label>
-          <label>Dependents
-            <select name="Dependents" required>
-              <option value="No">No</option><option value="Yes">Yes</option>
-            </select>
-          </label>
-          <label>Tenure (months)
-            <input type="number" name="tenure" min="0" max="100" step="1" value="12" required>
-          </label>
-        </div>
-      </section>
 
-      <section class="form-section">
-        <h2>Phone and internet services</h2>
-        <div class="form-grid">
-          <label>Phone service
-            <select name="PhoneService" required>
-              <option value="Yes">Yes</option><option value="No">No</option>
-            </select>
-          </label>
-          <label>Multiple lines
-            <select name="MultipleLines" required>
-              <option>Yes</option><option>No</option><option>No phone service</option>
-            </select>
-          </label>
-          <label>Internet service
-            <select name="InternetService" required>
-              <option>DSL</option><option>Fiber optic</option><option>No</option>
-            </select>
-          </label>
-          <label>Online security
-            <select name="OnlineSecurity" required>
-              <option>Yes</option><option>No</option><option>No internet service</option>
-            </select>
-          </label>
-          <label>Online backup
-            <select name="OnlineBackup" required>
-              <option>Yes</option><option>No</option><option>No internet service</option>
-            </select>
-          </label>
-          <label>Device protection
-            <select name="DeviceProtection" required>
-              <option>Yes</option><option>No</option><option>No internet service</option>
-            </select>
-          </label>
-          <label>Tech support
-            <select name="TechSupport" required>
-              <option>Yes</option><option>No</option><option>No internet service</option>
-            </select>
-          </label>
-          <label>Streaming TV
-            <select name="StreamingTV" required>
-              <option>Yes</option><option>No</option><option>No internet service</option>
-            </select>
-          </label>
-          <label>Streaming movies
-            <select name="StreamingMovies" required>
-              <option>Yes</option><option>No</option><option>No internet service</option>
-            </select>
-          </label>
-        </div>
-      </section>
+        <!-- LEFT PANEL -->
+        <section class="panel profile-panel">
 
-      <section class="form-section">
-        <h2>Billing and contract</h2>
-        <div class="form-grid">
-          <label>Contract
-            <select name="Contract" required>
-              <option>Month-to-month</option><option>One year</option><option>Two year</option>
-            </select>
-          </label>
-          <label>Paperless billing
-            <select name="PaperlessBilling" required>
-              <option>Yes</option><option>No</option>
-            </select>
-          </label>
-          <label>Payment method
-            <select name="PaymentMethod" required>
-              <option>Electronic check</option>
-              <option>Mailed check</option>
-              <option>Bank transfer (automatic)</option>
-              <option>Credit card (automatic)</option>
-            </select>
-          </label>
-          <label>Monthly charges
-            <input type="number" name="MonthlyCharges" min="0" step="0.01" value="70" required>
-          </label>
-          <label>Total charges
-            <input type="number" name="TotalCharges" min="0" step="0.01" value="840" required>
-          </label>
-        </div>
-      </section>
+            <div class="panel-heading">
+                <h2>Customer Profile &amp; Contract Details</h2>
+                <span class="panel-number">CUSTOMER CONFIGURATION</span>
+            </div>
 
-      <button type="submit" class="submit-btn">Predict churn</button>
-      <p class="note">This is a model estimate, not a guarantee that a customer will leave.</p>
+            <!-- NUMERICAL METRICS -->
+            <div class="section-heading">
+                <span>01.</span> NUMERICAL METRICS
+            </div>
+
+            <div class="metrics-grid">
+
+                <div class="metric">
+                    <div class="metric-heading">
+                        <label for="tenure">Tenure</label>
+                        <strong><span id="tenure-value">{{ form_data.get('tenure', '12') }}</span> <small>Months</small></strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="tenure"
+                        name="tenure"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="{{ form_data.get('tenure', '12') }}"
+                        required
+                    >
+
+                    <div class="range-labels">
+                        <span>New customer</span>
+                        <span>Long-term customer</span>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-heading">
+                        <label for="monthly">Monthly Charges</label>
+                        <strong>$<span id="monthly-value">{{ form_data.get('MonthlyCharges', '70') }}</span></strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="monthly"
+                        name="MonthlyCharges"
+                        min="0"
+                        max="150"
+                        step="0.01"
+                        value="{{ form_data.get('MonthlyCharges', '70') }}"
+                        required
+                    >
+
+                    <div class="range-labels">
+                        <span>Lower bill</span>
+                        <span>Higher bill</span>
+                    </div>
+                </div>
+
+                <div class="metric">
+                    <div class="metric-heading">
+                        <label for="total">Total Charges</label>
+                        <strong>$<span id="total-value">{{ form_data.get('TotalCharges', '840') }}</span></strong>
+                    </div>
+
+                    <input
+                        type="range"
+                        id="total"
+                        name="TotalCharges"
+                        min="0"
+                        max="10000"
+                        step="1"
+                        value="{{ form_data.get('TotalCharges', '840') }}"
+                        required
+                    >
+
+                    <div class="range-labels">
+                        <span>Lower total</span>
+                        <span>Higher total</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- CUSTOMER DEMOGRAPHICS -->
+            <div class="section-heading">
+                <span>02.</span> CUSTOMER DEMOGRAPHICS &amp; HOUSEHOLD
+            </div>
+
+            <div class="form-grid four-columns">
+
+                <label class="field">
+                    Gender
+                    <select name="gender" required>
+                        <option value="Female" {% if form_data.get('gender', 'Female') == 'Female' %}selected{% endif %}>Female</option>
+                        <option value="Male" {% if form_data.get('gender') == 'Male' %}selected{% endif %}>Male</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Senior Citizen
+                    <select name="SeniorCitizen" required>
+                        <option value="No" {% if form_data.get('SeniorCitizen', 'No') == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data.get('SeniorCitizen') == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Partner
+                    <select name="Partner" required>
+                        <option value="No" {% if form_data.get('Partner', 'No') == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data.get('Partner') == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Dependents
+                    <select name="Dependents" required>
+                        <option value="No" {% if form_data.get('Dependents', 'No') == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data.get('Dependents') == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <!-- SERVICES -->
+            <div class="section-heading">
+                <span>03.</span> SERVICE PORTFOLIO
+            </div>
+
+            <div class="form-grid three-columns">
+
+                <label class="field">
+                    Phone Service
+                    <select name="PhoneService" required>
+                        <option value="Yes" {% if form_data.get('PhoneService', 'Yes') == 'Yes' %}selected{% endif %}>Yes</option>
+                        <option value="No" {% if form_data.get('PhoneService') == 'No' %}selected{% endif %}>No</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Multiple Lines
+                    <select name="MultipleLines" required>
+                        {% for value in ['No', 'Yes', 'No phone service'] %}
+                        <option value="{{ value }}" {% if form_data.get('MultipleLines', 'No') == value %}selected{% endif %}>{{ value }}</option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label class="field">
+                    Internet Service
+                    <select name="InternetService" required>
+                        {% for value in ['DSL', 'Fiber optic', 'No'] %}
+                        <option value="{{ value }}" {% if form_data.get('InternetService', 'DSL') == value %}selected{% endif %}>
+                            {{ 'None' if value == 'No' else value }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+            </div>
+
+            <div class="service-grid">
+
+                {% for name, label in [
+                    ('OnlineSecurity', 'Online Security'),
+                    ('OnlineBackup', 'Online Backup'),
+                    ('DeviceProtection', 'Device Protection'),
+                    ('TechSupport', 'Tech Support'),
+                    ('StreamingTV', 'Streaming TV'),
+                    ('StreamingMovies', 'Streaming Movies')
+                ] %}
+
+                <label class="service-card">
+                    <span>{{ label }}</span>
+
+                    <select name="{{ name }}" required>
+                        {% for value in ['No', 'Yes', 'No internet service'] %}
+                        <option value="{{ value }}"
+                            {% if form_data.get(name, 'No') == value %}selected{% endif %}>
+                            {{ 'None' if value == 'No internet service' else value }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- BILLING -->
+            <div class="section-heading">
+                <span>04.</span> BILLING &amp; AGREEMENT
+            </div>
+
+            <div class="form-grid three-columns">
+
+                <label class="field">
+                    Contract
+                    <select name="Contract" required>
+                        {% for value in ['Month-to-month', 'One year', 'Two year'] %}
+                        <option value="{{ value }}" {% if form_data.get('Contract', 'Month-to-month') == value %}selected{% endif %}>
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+                <label class="field">
+                    Paperless Billing
+                    <select name="PaperlessBilling" required>
+                        <option value="No" {% if form_data.get('PaperlessBilling', 'Yes') == 'No' %}selected{% endif %}>No</option>
+                        <option value="Yes" {% if form_data.get('PaperlessBilling', 'Yes') == 'Yes' %}selected{% endif %}>Yes</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    Payment Method
+                    <select name="PaymentMethod" required>
+                        {% for value in [
+                            'Electronic check',
+                            'Mailed check',
+                            'Bank transfer (automatic)',
+                            'Credit card (automatic)'
+                        ] %}
+                        <option value="{{ value }}" {% if form_data.get('PaymentMethod', 'Electronic check') == value %}selected{% endif %}>
+                            {{ value }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </label>
+
+            </div>
+
+        </section>
+
+        <!-- RIGHT PANEL -->
+        <aside class="panel analytics-panel">
+
+            <div class="panel-heading">
+                <h2>Risk Prediction &amp; Analytics</h2>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <div class="section-heading">
+                PREDICTION OUTPUT
+            </div>
+
+            {% if result is not none %}
+
+                <div class="gauge-wrapper">
+                    <div class="gauge" style="--probability: {{ result.probability }}%;">
+                        <div class="gauge-content">
+                            <strong>{{ result.probability }}<small>%</small></strong>
+                            <span>CHURN RISK</span>
+                        </div>
+                    </div>
+                </div>
+
+                {% if result.prediction == 1 %}
+                    <div class="risk-badge high-risk">
+                        <span>⚠</span> Likely to leave
+                    </div>
+                {% else %}
+                    <div class="risk-badge low-risk">
+                        <span>✓</span> Less likely to leave
+                    </div>
+                {% endif %}
+
+                <p class="result-caption">
+                    Chance of leaving: {{ result.probability }}%
+                    (Threshold: {{ (result.threshold * 100)|round(0) }}%)
+                </p>
+
+            {% else %}
+
+                <div class="gauge-wrapper">
+                    <div class="gauge gauge-empty">
+                        <div class="gauge-content">
+                            <strong>--<small>%</small></strong>
+                            <span>AWAITING INPUT</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="risk-badge neutral-risk">
+                    ◈ Awaiting prediction
+                </div>
+
+                <p class="result-caption">
+                    Submit customer details to calculate the estimated churn probability.
+                </p>
+
+            {% endif %}
+
+            <div class="insight-section">
+                <div class="section-heading">MODEL INFORMATION</div>
+
+                <div class="insight-card">
+                    <div><span>Algorithm</span><strong>Random Forest</strong></div>
+                    <div><span>Decision threshold</span><strong>44%</strong></div>
+                    <div><span>Prediction type</span><strong>Binary classification</strong></div>
+                </div>
+            </div>
+
+            <div class="insight-section">
+                <div class="section-heading">PREDICTION INTERPRETATION</div>
+
+                <div class="recommendation-card">
+
+                    {% if result is not none and result.prediction == 1 %}
+
+                        <strong>Retention review suggested</strong>
+                        <p>
+                            This customer crossed the model's churn classification threshold.
+                            Review their contract, service usage and billing experience.
+                        </p>
+
+                    {% elif result is not none %}
+
+                        <strong>Lower predicted churn risk</strong>
+                        <p>
+                            This customer is below the model's churn classification threshold.
+                            Continue regular customer engagement and monitoring.
+                        </p>
+
+                    {% else %}
+
+                        <strong>Your analysis will appear here</strong>
+                        <p>
+                            Submit a customer profile to receive a churn probability
+                            and its corresponding classification.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                <span>Predict Churn Probability</span>
+                <b>→</b>
+            </button>
+
+            <p class="disclaimer">
+                Model predictions are estimates, not guarantees of customer behaviour.
+            </p>
+
+        </aside>
+
     </form>
-    <footer>Customer Churn Prediction · Flask + Scikit-learn</footer>
-  </main>
+
+    <footer>
+        CUSTOMER INTELLIGENCE <span>•</span> POWERED BY MACHINE LEARNING
+    </footer>
+
+</main>
 </body>
 </html>
