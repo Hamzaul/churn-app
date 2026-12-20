@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Churn Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <span class="eyebrow">TELECOM ANALYTICS</span>
+      <h1>Customer Churn Predictor</h1>
+      <p>Enter customer details to estimate the likelihood of churn.</p>
+    </header>
+
+    {% if error %}
+      <div class="alert error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    {% if result is not none %}
+      <section class="result-card" aria-live="polite">
+        {% if result.prediction == 1 %}
+          <span class="result-tag risk">CHURN RISK</span>
+          <h2>This customer is likely to churn.</h2>
+        {% else %}
+          <span class="result-tag safe">LOWER CHURN RISK</span>
+          <h2>This customer is unlikely to churn.</h2>
+        {% endif %}
+        <div class="probability">{{ result.probability }}%</div>
+        <p>Predicted churn probability</p>
+        <div class="meter"><span style="width: {{ result.probability }}%"></span></div>
+        <small>Classification threshold: {{ (result.threshold * 100)|round(0) }}%</small>
+      </section>
+    {% endif %}
+
+    <form method="POST" action="/" id="churn-form">
+      <section class="form-section">
+        <h2>Customer information</h2>
+        <div class="form-grid">
+          <label>Gender
+            <select name="gender" required>
+              <option value="Female">Female</option>
+              <option value="Male">Male</option>
+            </select>
+          </label>
+          <label>Senior citizen
+            <select name="SeniorCitizen" required>
+              <option value="No">No</option><option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label>Partner
+            <select name="Partner" required>
+              <option value="No">No</option><option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label>Dependents
+            <select name="Dependents" required>
+              <option value="No">No</option><option value="Yes">Yes</option>
+            </select>
+          </label>
+          <label>Tenure (months)
+            <input type="number" name="tenure" min="0" max="100" step="1" value="12" required>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Phone and internet services</h2>
+        <div class="form-grid">
+          <label>Phone service
+            <select name="PhoneService" required>
+              <option value="Yes">Yes</option><option value="No">No</option>
+            </select>
+          </label>
+          <label>Multiple lines
+            <select name="MultipleLines" required>
+              <option>Yes</option><option>No</option><option>No phone service</option>
+            </select>
+          </label>
+          <label>Internet service
+            <select name="InternetService" required>
+              <option>DSL</option><option>Fiber optic</option><option>No</option>
+            </select>
+          </label>
+          <label>Online security
+            <select name="OnlineSecurity" required>
+              <option>Yes</option><option>No</option><option>No internet service</option>
+            </select>
+          </label>
+          <label>Online backup
+            <select name="OnlineBackup" required>
+              <option>Yes</option><option>No</option><option>No internet service</option>
+            </select>
+          </label>
+          <label>Device protection
+            <select name="DeviceProtection" required>
+              <option>Yes</option><option>No</option><option>No internet service</option>
+            </select>
+          </label>
+          <label>Tech support
+            <select name="TechSupport" required>
+              <option>Yes</option><option>No</option><option>No internet service</option>
+            </select>
+          </label>
+          <label>Streaming TV
+            <select name="StreamingTV" required>
+              <option>Yes</option><option>No</option><option>No internet service</option>
+            </select>
+          </label>
+          <label>Streaming movies
+            <select name="StreamingMovies" required>
+              <option>Yes</option><option>No</option><option>No internet service</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Billing and contract</h2>
+        <div class="form-grid">
+          <label>Contract
+            <select name="Contract" required>
+              <option>Month-to-month</option><option>One year</option><option>Two year</option>
+            </select>
+          </label>
+          <label>Paperless billing
+            <select name="PaperlessBilling" required>
+              <option>Yes</option><option>No</option>
+            </select>
+          </label>
+          <label>Payment method
+            <select name="PaymentMethod" required>
+              <option>Electronic check</option>
+              <option>Mailed check</option>
+              <option>Bank transfer (automatic)</option>
+              <option>Credit card (automatic)</option>
+            </select>
+          </label>
+          <label>Monthly charges
+            <input type="number" name="MonthlyCharges" min="0" step="0.01" value="70" required>
+          </label>
+          <label>Total charges
+            <input type="number" name="TotalCharges" min="0" step="0.01" value="840" required>
+          </label>
+        </div>
+      </section>
+
+      <button type="submit" class="submit-btn">Predict churn</button>
+      <p class="note">This is a model estimate, not a guarantee that a customer will leave.</p>
+    </form>
+    <footer>Customer Churn Prediction · Flask + Scikit-learn</footer>
+  </main>
+</body>
+</html>
