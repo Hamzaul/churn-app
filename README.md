@@ -1,86 +1,178 @@
-# Customer Churn Prediction
+# ✦ Customer Churn Predictor
 
-A machine learning-powered web application that predicts whether a telecom customer is likely to discontinue their subscription. The application takes customer demographics, service details, and billing information as input and estimates the probability of churn.
+### Turning customer data into decisions worth acting on.
 
-Built using **Python, Scikit-learn, Flask, HTML, CSS, and JavaScript**, with an interactive frontend designed to make predictions easy to understand.
+A machine learning web application that estimates the likelihood of a telecom customer leaving a service. Built with Python, Random Forest, and Flask, this project brings a trained ML model into an interactive web experience.
+
+\<p align="center">
+
+&#x20; \<a href="[https://churn-app-tjvu.onrender.com/](https://churn-app-tjvu.onrender.com/)">
+&#x20;   \<img src="[https://img.shields.io/badge/🚀\_LIVE_DEMO-Visit_Application-8F0B13?style=for-the-badge](https://img.shields.io/badge/🚀_LIVE_DEMO-Visit_Application-8F0B13?style=for-the-badge)" alt="Live Demo"/>
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/Hamzaul/churn-app](https://github.com/Hamzaul/churn-app)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Repository-252B2B?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Repository-252B2B?style=for-the-badge\&logo=github)" alt="GitHub Repository"/>
+&#x20; \</a>
+
+\</p>
 
 ---
 
-## Overview
+## ◈ The Idea
 
-Customer churn is a major challenge for subscription-based businesses. Identifying customers who are likely to leave helps businesses take proactive steps to improve customer retention.
+Customer churn is more than just a cancelled subscription. For a business, it can mean lost revenue, reduced customer lifetime value, and missed opportunities to build long-term relationships.
 
-This project provides a web-based solution that:
+But what if businesses could identify potential churn before a customer actually leaves?
 
-- Accepts customer information through an interactive form.
-- Processes numerical and categorical features.
-- Uses a trained machine learning model to predict customer churn.
-- Displays the predicted churn probability.
-- Classifies the customer based on a configurable prediction threshold.
-- Presents results through a clean, responsive dashboard.
+That is the idea behind this project.
 
-## Features
+**Customer Churn Predictor** takes customer information, processes it through a trained machine learning pipeline, and estimates the probability of churn.
 
-- **Churn Prediction:** Predicts whether a customer is likely to leave.
-- **Probability Score:** Displays the estimated churn probability as a percentage.
-- **Custom Decision Threshold:** Uses a threshold of `0.44` to classify predictions.
-- **Customer Information Form:** Collects demographic, service, and billing details.
-- **Interactive Dashboard:** Displays prediction results and supporting information.
-- **Data Preprocessing:** Applies saved encoders and scaling transformations.
-- **Responsive Interface:** Designed for desktop and smaller screen sizes.
-- **Flask Backend:** Connects the frontend with the trained machine learning model.
-- **Deployment Ready:** Configured to run as a Flask web application and deploy on Render.
+Instead of presenting only a model output, the application makes the prediction accessible through a simple, interactive dashboard.
 
-## Tech Stack
+## ✧ Live Application
 
-| Category | Technologies |
-|---|---|
-| Programming Language | Python |
-| Machine Learning | Scikit-learn |
-| Backend | Flask |
-| Data Processing | Pandas, NumPy |
-| Frontend | HTML, CSS, JavaScript |
-| Model Storage | Pickle |
-| Deployment | Render |
-| Version Control | Git, GitHub |
+\<p align="center">
+&#x20; \<a href="[https://churn-app-tjvu.onrender.com/](https://churn-app-tjvu.onrender.com/)">
+&#x20;   \<img src="[https://img.shields.io/badge/OPEN_LIVE_APPLICATION-8F0B13?style=for-the-badge](https://img.shields.io/badge/OPEN_LIVE_APPLICATION-8F0B13?style=for-the-badge)" alt="Open Live Application"/>
+&#x20; \</a>
+\</p>
 
-## How It Works
+**Try it yourself:** Enter a customer profile, adjust the numerical values and service selections, and generate a churn prediction.
 
-The application follows a simple prediction pipeline:
+> Note: The deployed application may take a little time to respond if the hosting service has put it to sleep.
 
-1. **Customer Input:** The user enters customer demographics, subscription details, and billing information.
-2. **Data Preparation:** Numerical and categorical features are separated.
-3. **Feature Transformation:** Numerical features are scaled using the saved scaler, while categorical features are encoded using the saved encoder.
-4. **Prediction:** The transformed data is passed to the trained machine learning model.
-5. **Probability Calculation:** The model generates a churn probability using `predict_proba()`.
-6. **Classification:** The probability is compared against the configured threshold of `0.44`.
-7. **Result Display:** The application displays the prediction and probability on the dashboard.
+---
 
-### Prediction Logic
+## ◈ What Can It Do?
 
-The application uses the following decision rule:
+| Feature               | Description                                                |
+| --------------------- | ---------------------------------------------------------- |
+| Churn Prediction      | Estimates whether a customer is likely to leave.           |
+| Probability Score     | Displays the estimated probability of customer churn.      |
+| Random Forest         | Uses a trained Random Forest classification model.         |
+| Custom Threshold      | Applies a decision threshold of 0.44 (44%).                |
+| Feature Processing    | Uses saved encoders and a scaler to transform inputs.      |
+| Interactive Dashboard | Presents customer details and prediction results together. |
+| Responsive UI         | Provides a clean interface across different screen sizes.  |
+| Live Deployment       | Accessible online through Render.                          |
 
-- If churn probability is greater than or equal to `0.44`, the customer is classified as **Likely to Churn**.
-- If churn probability is below `0.44`, the customer is classified as **Not Likely to Churn**.
+## ◈ Under the Hood
+
+The application uses the following technologies:
+
+\<p>
+&#x20; \<img src="[https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white](https://img.shields.io/badge/Python-3776AB?style=flat-square\&logo=python\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Flask-000000?style=flat-square&logo=flask&logoColor=white](https://img.shields.io/badge/Flask-000000?style=flat-square\&logo=flask\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat-square\&logo=scikitlearn\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white](https://img.shields.io/badge/NumPy-013243?style=flat-square\&logo=numpy\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white](https://img.shields.io/badge/Pandas-150458?style=flat-square\&logo=pandas\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white](https://img.shields.io/badge/HTML5-E34F26?style=flat-square\&logo=html5\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white](https://img.shields.io/badge/CSS3-1572B6?style=flat-square\&logo=css3\&logoColor=white)"/>
+&#x20; \<img src="[https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square\&logo=javascript\&logoColor=black)"/>
+&#x20; \<img src="[https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black](https://img.shields.io/badge/Render-46E3B7?style=flat-square\&logo=render\&logoColor=black)"/>
+\</p>
+
+| Layer             | Technology            | Responsibility                   |
+| ----------------- | --------------------- | -------------------------------- |
+| Language          | Python                | Core application logic           |
+| ML Algorithm      | Random Forest         | Churn classification             |
+| Backend           | Flask                 | Handles requests and predictions |
+| Data Processing   | NumPy, Pandas         | Input preparation                |
+| Preprocessing     | Scikit-learn          | Encoding and scaling             |
+| Frontend          | HTML, CSS, JavaScript | User interface                   |
+| Model Persistence | Pickle                | Stores trained model artifacts   |
+| Deployment        | Render                | Hosts the application            |
+
+---
+
+## ◈ Understanding the Prediction
+
+The application follows a preprocessing and prediction pipeline.
+
+```text
+       CUSTOMER PROFILE
+              │
+              ▼
+     Numerical + Categorical
+             Inputs
+              │
+              ▼
+       FEATURE PREPARATION
+              │
+       ┌──────┴──────┐
+       ▼             ▼
+   Numerical     Categorical
+    Features       Features
+       │             │
+       ▼             ▼
+     Scaler        Encoder
+       │             │
+       └──────┬──────┘
+              │
+              ▼
+       TRANSFORMED DATA
+              │
+              ▼
+       RANDOM FOREST
+          MODEL
+              │
+              ▼
+       CHURN PROBABILITY
+              │
+              ▼
+       DECISION THRESHOLD
+            0.44
+              │
+       ┌──────┴──────┐
+       ▼             ▼
+    Probability    Probability
+      ≥ 0.44         < 0.44
+       │               │
+       ▼               ▼
+   LIKELY TO       NOT LIKELY
+     CHURN          TO CHURN
+```
+
+### The Decision Rule
+
+The model generates a probability using `predict_proba()`.
+
+The application then applies the following rule:
+
+| Condition                | Prediction          |
+| ------------------------ | ------------------- |
+| Churn probability ≥ 0.44 | Likely to Churn     |
+| Churn probability < 0.44 | Not Likely to Churn |
 
 The threshold is configurable in the Flask backend.
 
-## Customer Input Features
+**Why 0.44?**
 
-The application accepts the following information:
+The application uses a decision threshold of 44% rather than the default 50%. This changes the classification boundary and can influence the balance between identifying potential churners and avoiding false alarms.
 
-**1. Numerical Features**
+A lower threshold does not automatically mean a better model. Its effectiveness depends on validation results and the business cost of different prediction errors.
+
+---
+
+## ◈ Customer Information
+
+The prediction form is organized into four sections.
+
+### 01. Numerical Metrics
+
 - Tenure
 - Monthly Charges
 - Total Charges
 
-**2. Demographic Information**
+### 02. Customer Demographics
+
 - Gender
 - Senior Citizen
 - Partner
 - Dependents
 
-**3. Service Information**
+### 03. Service Portfolio
+
 - Phone Service
 - Multiple Lines
 - Internet Service
@@ -91,15 +183,18 @@ The application accepts the following information:
 - Streaming TV
 - Streaming Movies
 
-**4. Billing Information**
+### 04. Billing & Agreement
+
 - Contract
 - Paperless Billing
 - Payment Method
 
-## Project Structure
+---
+
+## ◈ Project Structure
 
 ```text
-Customer-Churn-Prediction/
+churn-app/
 │
 ├── app.py
 │
@@ -118,32 +213,41 @@ Customer-Churn-Prediction/
 │       └── script.js
 │
 ├── requirements.txt
+├── Procfile
+├── .python-version
 ├── .gitignore
+│
 └── README.md
 ```
 
 ### Model Artifacts
 
-| File | Purpose |
-|---|---|
-| `churn_model.pkl` | Trained machine learning model |
-| `encoder.pkl` | Encodes categorical input features |
-| `scaler.pkl` | Scales numerical input features |
+The application loads three saved artifacts:
 
-**Important:** The model, encoder, and scaler must be compatible with one another. The application uses the same preprocessing order expected during model training.
+| Artifact          | Purpose                         |
+| ----------------- | ------------------------------- |
+| `churn_model.pkl` | Trained Random Forest model     |
+| `encoder.pkl`     | Transforms categorical features |
+| `scaler.pkl`      | Scales numerical features       |
 
-## Installation and Setup
+These artifacts work together as one preprocessing and prediction pipeline. Their feature order, encoding configuration, and scaling configuration must remain consistent with the original training process.
 
-Follow these steps to run the project locally.
+---
+
+## ◈ Run It Locally
+
+Want to explore the project or run it on your own machine?
+
+Follow these steps.
 
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Hamzaul/churn-app.git
 ```
 
 ```bash
-cd Customer-Churn-Prediction
+cd churn-app
 ```
 
 ### 2. Create a Virtual Environment
@@ -166,71 +270,95 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### 4. Run the Application
+### 4. Start the Application
 
 ```bash
 python app.py
 ```
 
-### 5. Open in Browser
+### 5. Open the Application
 
 Visit:
 
 ```text
-http://127.0.0.1:5000
+http://127.0.0.1:5000/
 ```
 
-The application should now be running locally.
-
-## Deployment
-
-The application can be deployed using [Render](https://render.com/).
-
-Typical deployment configuration:
-
-| Setting | Value |
-|---|---|
-| Runtime | Python |
-| Build Command | `pip install -r requirements.txt` |
-| Start Command | `gunicorn app:app` |
-| Application Entry Point | `app.py` |
-
-Make sure all required model artifacts are available to the deployed application.
-
-## Health Check
-
-The application provides a health-check endpoint:
-
-```text
-/health
-```
-
-It can be used to verify that the Flask application is responding.
-
-## Important Notes
-
-- The prediction threshold is currently set to `0.44`.
-- Prediction quality depends on the trained model and the quality of input data.
-- The probability represents the model's estimated likelihood of churn; it should not be interpreted as a guarantee.
-- The model, encoder, and scaler should be generated from the same training pipeline.
-- Do not commit sensitive credentials or private configuration files to GitHub.
-
-## Future Improvements
-
-- Add customer-level prediction history.
-- Introduce model performance visualizations.
-- Provide feature-importance explanations.
-- Add batch prediction through CSV uploads.
-- Build customer segmentation and retention recommendations.
-- Add authentication and prediction history management.
-- Monitor model performance and data drift over time.
-
-## Project Goal
-
-The goal of this project is to demonstrate how machine learning can be integrated into a practical web application to support customer retention decisions.
-
-**Turning customer data into actionable churn insights.**
+That's it. Your local Customer Churn Predictor should now be running.
 
 ---
 
-*Developed as a Machine Learning and Web Development project.*
+## ◈ Deployment
+
+The application is deployed using **Render**.
+
+| Configuration    | Value                             |
+| ---------------- | --------------------------------- |
+| Hosting Platform | Render                            |
+| Runtime          | Python                            |
+| Build Command    | `pip install -r requirements.txt` |
+| Start Command    | `gunicorn app:app`                |
+| Entry Point      | `app.py`                          |
+| Health Endpoint  | `/health`                         |
+
+The model artifacts must be present and accessible when the application starts.
+
+---
+
+## ◈ A Few Things Worth Knowing
+
+- A churn probability is an estimate, not a guarantee of customer behaviour.
+- The 44% threshold controls the final classification, not the model's underlying probability.
+- The model, encoder, and scaler must come from a compatible training pipeline.
+- Model predictions depend on the quality and distribution of the input data.
+- This application is a demonstration of predictive analytics, not a substitute for a complete customer retention strategy.
+
+## ◈ What's Next?
+
+There is room to take this project further.
+
+Some improvements worth exploring:
+
+- [ ] Feature importance and model explainability.
+- [ ] Customer retention recommendations based on prediction results.
+- [ ] Batch predictions through CSV uploads.
+- [ ] Prediction history and customer-level tracking.
+- [ ] Model evaluation dashboard with precision, recall, F1-score, and ROC-AUC.
+- [ ] Model monitoring and data drift detection.
+- [ ] Improved validation using unseen customer data.
+
+---
+
+## ◈ A Note from the Developer
+
+This project started with a simple question:
+
+**Can we use customer data to identify who might leave before they actually do?**
+
+Building it involved more than training a machine learning model. It also meant connecting preprocessing with prediction, integrating the model into a Flask application, designing a usable interface, and deploying the complete workflow.
+
+It is a practical step in exploring how machine learning moves beyond notebooks and becomes something people can actually interact with.
+
+There is still plenty to improve, and that is part of the process.
+
+---
+
+\<p align="center">
+
+**Built with curiosity, Python, and a little bit of machine learning.**
+
+&#x20; \<br/>
+
+&#x20; \<a href="[https://github.com/Hamzaul](https://github.com/Hamzaul)">     \<strong>Hamzaul Rahman\</strong>   \</a>
+
+&#x20; \<br/>
+
+\<sub>Artificial Intelligence & Data Science\</sub>
+
+\<br/>\<br/>
+
+\<a href="[https://github.com/Hamzaul/churn-app](https://github.com/Hamzaul/churn-app)">Source Code\</a>
+  ·  
+\<a href="[https://churn-app-tjvu.onrender.com/](https://churn-app-tjvu.onrender.com/)">Live Demo\</a>
+
+\</p>
