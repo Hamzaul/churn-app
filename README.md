@@ -21,7 +21,7 @@ A machine learning web app that estimates the likelihood of a telecom customer l
 
 <br>
 
-<img src="screenshot.png" alt="Customer Churn Predictor dashboard" width="850">
+<img src="Dashboard.png" alt="Customer Churn Predictor dashboard" width="850">
 
 </div>
 
